@@ -17,7 +17,7 @@ module ApplicationHelper
   def field_label(form, attribute, label, hint_text)
     content_tag(:div, class: "flex items-center gap-1.5") do
       safe_join([
-        form.label(attribute, label, class: "text-sm font-semibold"),
+        form.label(attribute, label, class: "field-label"),
         hint(hint_text)
       ])
     end

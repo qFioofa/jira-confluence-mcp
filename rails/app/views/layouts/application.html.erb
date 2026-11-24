@@ -8,6 +8,9 @@
     <%= yield :head %>
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
     <script>
       (function () {
         try {
@@ -23,11 +26,11 @@
   </head>
 
   <body class="min-h-screen bg-base-200 text-base-content">
-    <header class="sticky top-0 z-40 border-b border-base-300 bg-base-100/95 backdrop-blur">
+    <header class="topbar sticky top-0 z-40">
       <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <a class="flex items-center gap-2.5" href="<%= root_path %>">
-          <span class="brand-mark">J</span>
-          <span class="text-base font-bold tracking-tight"><%= t("app.title") %></span>
+        <a class="brand flex items-center gap-2.5" href="<%= root_path %>">
+          <%= render "shared/brand_mark" %>
+          <span class="brand-name"><%= t("app.title") %></span>
         </a>
 
         <% if current_user %>
